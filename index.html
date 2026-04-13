@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Siogo Food Hub | Favorite Food Wishlist</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #981691;
+            --gold-light: #a561e6;
+            --gold-dark: #bd17f0;
+            --dark: #0E0B07;
+            --dark2: #1A1510;
+            --dark3: #261F15;
+            --surface: #2E2618;
+            --cream: #F2EAD8;
+            --cream2: #D4C9A8;
+            --muted: #7A6E5A;
+            --accent: #9f6ae4;
+            --accent2: #8B2635;
+            --white: #FDFAF4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; text-decoration: none; outline: none; transition: color .25s, background .25s, border-color .25s, transform .25s, opacity .25s, box-shadow .25s; }
+        *::selection { background: var(--gold); color: var(--dark); }
+
+        html { font-size: 62.5%; overflow-x: hidden; scroll-behavior: smooth; font-family: 'Syne', sans-serif; }
+        @media(max-width:768px) { html { font-size: 55%; } }
+
+        html::-webkit-scrollbar { width: 6px; }
+        html::-webkit-scrollbar-track { background: var(--dark2); }
+        html::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+        body { overflow-x: hidden; background: var(--dark); color: var(--cream); }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9999; opacity: 0.4;
+        }
+
+        h1, h2, h3, .logo-text { font-family: 'Syne', sans-serif; text-transform: uppercase; }
+        .serif { font-family: 'Lora', serif; }
+        .mono { font-family: 'DM Mono', monospace; }
+
+        .tag {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(126, 7, 177, 0.3);
+            padding: 4px 14px;
+            border-radius: 40px;
+            margin-bottom: 16px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1.2rem 3.6rem;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            border: 1.5px solid var(--gold);
+            background: transparent;
+            color: var(--cream);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .35s cubic-bezier(.76,0,.24,1);
+            z-index: -1;
+        }
+        .btn:hover::after { transform: scaleX(1); transform-origin: left; }
+        .btn:hover { color: var(--dark); }
+
+        .main-heading {
+            font-size: 4.8rem;
+            font-weight: 800;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: .05em;
+        }
+        .main-heading span { color: var(--gold); }
+
+        section { padding: 120px 8% 80px; min-height: 100vh; }
+
+        .section-rule {
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            border-radius: 2px;
+            margin: 0 auto 50px;
+        }
+
+        /* ══ HEADER ══ */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 6%;
+            height: 70px;
+            background: rgba(14,11,7,.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(232,184,75,.12);
+        }
+        header::after {
+            content: '';
+            position: absolute; bottom: 0; left: 6%; right: 6%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: .4;
+        }
+
+        .logo-signage { display: flex; align-items: center; gap: 14px; }
+        .logo { height: 42px; width: auto; }
+        .signage-text {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar ul { list-style: none; display: flex; align-items: center; gap: 4px; }
+        .navbar ul li a {
+            font-family: 'DM Mono', monospace;
+            font-size: 1.2rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 6px 14px;
+            border-radius: 3px;
+            position: relative;
+        }
+        .navbar ul li a::after {
+            content: '';
+            position: absolute; bottom: 2px; left: 14px; right: 14px;
+            height: 1px; background: var(--gold);
+            transform: scaleX(0); transition: transform .3s;
+        }
+        .navbar ul li a.active, .navbar ul li a:hover { color: var(--gold); }
+        .navbar ul li a.active::after, .navbar ul li a:hover::after { transform: scaleX(1); }
+
+        .icons { display: flex; gap: 4px; }
+        .icons i {
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem;
+            color: var(--muted);
+            border: 1px solid rgba(172, 9, 209, 0.15);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .icons i:hover { color: var(--gold); border-color: var(--gold); transform: rotate(15deg); }
+
+        .menu-btn { display: none; font-size: 2.2rem; color: var(--muted); cursor: pointer; }
+        .menu-btn:hover { color: var(--gold); }
+
+        @media(max-width:768px) {
+            .menu-btn { display: block; }
+            .navbar {
+                position: fixed; top: 70px; left: 0; width: 100%;
+                background: rgba(69, 11, 163, 0.97); backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(21, 53, 180, 0.277);
+                display: none; padding: 20px 0;
+            }
+            .navbar ul { flex-direction: column; gap: 0; }
+            .navbar ul li a { display: block; padding: 14px 8%; }
+        }
+
+        /* ══ HOME ══ */
+        .home {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+            gap: 60px;
+            padding-top: 130px;
+            min-height: 100vh;
+            position: relative;
+            background: radial-gradient(ellipse 80% 60% at 65% 40%, rgba(169, 50, 208, 0.08) 0%, transparent 70%),
+                        radial-gradient(ellipse 60% 80% at 30% 70%, rgba(124, 8, 178, 0.05) 0%, transparent 60%);
+        }
+        .home-eyebrow { font-family: 'DM Mono', monospace; font-size: 1.2rem; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+        .home .content { flex: 1 1 44rem; }
+        .home .content h3 {
+            font-size: clamp(3.6rem, 5vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+        .home .content h3 em { font-style: italic; font-family: 'Lora', serif; color: var(--gold); text-transform: none; }
+        .home .content p {
+            font-family: 'Lora', serif;
+            font-size: 1.7rem;
+            line-height: 1.8;
+            color: var(--muted);
+            max-width: 480px;
+            margin-bottom: 40px;
+        }
+        .home .image { flex: 1 1 40rem; display: flex; justify-content: center; align-items: center; position: relative; }
+        .home .image::before {
+            content: '';
+            position: absolute;
+            width: 380px; height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,107,60,.18) 0%, transparent 70%);
+            filter: blur(40px);
+        }
+        .home .image img {
+            width: 90%;
+            max-width: 480px;
+            position: relative; z-index: 1;
+            animation: floatImg 4s ease-in-out infinite;
+            filter: drop-shadow(0 30px 60px rgba(77, 4, 104, 0.3));
+        }
+        @keyframes floatImg { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-18px); } }
+
+        /* ══ ABOUT ══ */
+        .about {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 60px;
+            background: var(--dark2);
+            border-top: 1px solid rgba(155, 13, 203, 0.08);
+            border-bottom: 1px solid rgba(223, 6, 219, 0.08);
+            min-height: auto;
+        }
+        .about .image {
+            flex: 1 1 44rem; height: 520px; border-radius: 8px;
+            background: url('SIOGOLOGO.png') center/cover no-repeat;
+            position: relative; overflow: hidden;
+        }
+        .about .image::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(186, 23, 189, 0.1) 0%, transparent 60%);
+        }
+        .about .content { flex: 1 1 44rem; }
+        .about .content h3 {
+            font-size: 5rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: .04em;
+            color: var(--white); margin-bottom: 20px;
+        }
+        .about .content h3 span { color: var(--gold); }
+        .about .content p {
+            font-family: 'Lora', serif;
+            font-size: 1.6rem; line-height: 1.85;
+            color: var(--muted); margin-bottom: 16px;
+        }
+        .about .content p strong { color: var(--cream2); }
+        .about .content p span { color: var(--gold); }
+
+        /* ══ MENU ══ */
+        .menu { background: var(--dark); }
+        .menu .list {
+            display: flex; align-items: center; justify-content: center;
+            flex-wrap: wrap; gap: 10px;
+            list-style: none;
+            margin: 0 auto 50px; max-width: 700px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(186, 11, 192, 0.1);
+            border-bottom: 1px solid rgba(182, 9, 192, 0.1);
+        }
+        .menu .list .btn { padding: .8rem 2.4rem; font-size: 1.2rem; border-radius: 3px; }
+        .filter-btn.active-filter { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+        .filter-btn.active-filter::after { display: none; }
+        .menu .centered-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px; max-width: 1300px; margin: 0 auto;
+        }
+        .menu-card {
+            background: var(--dark2);
+            border: 1px solid rgba(232,184,75,.1);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 24px;
+            position: relative;
+        }
+        .menu-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0; transition: opacity .3s;
+        }
+        .menu-card:hover { border-color: rgba(232,184,75,.35); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+        .menu-card:hover::before { opacity: 1; }
+        .menu-card img { width: 100%; height: 210px; object-fit: cover; }
+        .menu-card h3 {
+            font-size: 1.9rem; font-weight: 700;
+            color: var(--cream); margin: 16px 0 6px;
+            letter-spacing: .04em;
+        }
+        .menu-card p { font-family: 'DM Mono', monospace; font-size: 1.5rem; color: var(--gold); font-weight: 500; margin: 8px 0; }
+        .wishlist-btn {
+            background: none;
+            border: 1.5px solid rgba(232,184,75,.3);
+            color: var(--muted);
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 12px;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .wishlist-btn i { font-size: 1.4rem; }
+        .wishlist-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .wishlist-btn.active-wish { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+        /* ══ POPULAR ══ */
+        .popular {
+            background: var(--dark2);
+            border-top: 1px solid rgba(232,184,75,.08);
+        }
+        .popular .container { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; }
+        .popular .container .box {
+            background: var(--dark3);
+            border: 1px solid rgba(232,184,75,.12);
+            border-radius: 8px;
+            width: 300px; padding: 24px;
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .popular .container .box::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform .35s;
+        }
+        .popular .container .box:hover { transform: translateY(-6px); border-color: rgba(232,184,75,.3); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+        .popular .container .box:hover::after { transform: scaleX(1); }
+        .popular .container .box img { width: 100%; height: 200px; border-radius: 6px; object-fit: cover; margin-bottom: 16px; }
+        .popular .container .box h3 { font-size: 2rem; font-weight: 700; color: var(--cream); letter-spacing: .04em; margin-bottom: 10px; }
+        .popular .container .box .stars { color: var(--gold); font-size: 1.6rem; margin-bottom: 10px; }
+        .popular .container .box .price { font-family: 'DM Mono', monospace; font-size: 2rem; color: var(--gold); margin-bottom: 14px; }
+
+        /* ══ GALLERY ══ */
+        .gallery { background: var(--dark); }
+        .gallery .container { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+        .gallery .container .box {
+            width: 300px; height: 200px;
+            position: relative; overflow: hidden;
+            cursor: pointer; border-radius: 6px;
+            border: 1px solid rgba(232,184,75,.08);
+        }
+        .gallery .container .box::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(14,11,7,.9) 0%, rgba(14,11,7,.3) 100%);
+            opacity: 0; transition: opacity .35s; z-index: 1;
+        }
+        .gallery .container .box:hover::before { opacity: 1; }
+        .gallery .container .box img { height: 100%; width: 100%; object-fit: cover; transition: transform .5s; }
+        .gallery .container .box:hover img { transform: scale(1.08); }
+        .gallery .container .box h3 {
+            position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+            font-size: 1.6rem; font-weight: 700;
+            color: var(--gold); text-align: center;
+            opacity: 0; z-index: 2; transition: opacity .3s; white-space: nowrap;
+            letter-spacing: .08em;
+        }
+        .gallery .container .box:hover h3 { opacity: 1; }
+
+        /* ══════════════════════════════════════
+           LOCATION SECTION
+        ══════════════════════════════════════ */
+        .location {
+            background: var(--dark3);
+            border-top: 1px solid rgba(232,184,75,.08);
+            border-bottom: 1px solid rgba(232,184,75,.08);
+            min-height: auto;
+            padding: 100px 8% 80px;
+        }
+
+        .location-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        @media(max-width: 900px) {
+            .location-inner { grid-template-columns: 1fr; }
+        }
+
+        .location-info h2 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: .04em;
+            margin-bottom: 8px;
+        }
+        .location-info h2 span { color: var(--gold); }
+
+        .location-info .loc-tagline {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: var(--muted);
+            font-style: italic;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .loc-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .loc-detail-icon {
+            width: 40px; height: 40px;
+            border-radius: 8px;
+            background: rgba(232,184,75,.1);
+            border: 1px solid rgba(232,184,75,.2);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.6rem;
+            color: var(--gold);
+        }
+
+        .loc-detail-text strong {
+            display: block;
+            font-family: 'DM Mono', monospace;
+            font-size: 1.1rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .loc-detail-text span {
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            color: var(--cream2);
+            line-height: 1.6;
+        }
+
+        .loc-directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 28px;
+            padding: 12px 28px;
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--cream);
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .loc-directions-btn::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .35s cubic-bezier(.76,0,.24,1);
+            z-index: -1;
+        }
+        .loc-directions-btn:hover::after { transform: scaleX(1); transform-origin: left; }
+        .loc-directions-btn:hover { color: var(--dark); }
+
+        .location-map {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(232,184,75,.18);
+            box-shadow: 0 20px 60px rgba(0,0,0,.5);
+            position: relative;
+        }
+
+        .location-map::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+            z-index: 1;
+        }
+
+        .location-map iframe {
+            display: block;
+            width: 100%;
+            height: 420px;
+            border: none;
+        }
+
+        /* ══ ORDER ══ */
+        .order {
+            background: var(--dark2);
+            border-top: 1px solid rgba(232,184,75,.08);
+        }
+        .order .container {
+            display: flex; flex-wrap: wrap;
+            background: var(--dark3);
+            border: 1px solid rgba(232,184,75,.12);
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 1100px; margin: 0 auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,.5);
+        }
+        .order .container form { flex: 1 1 44rem; padding: 50px 40px; }
+        .order .container .image { flex: 1 1 36rem; min-height: 400px; position: relative; overflow: hidden; }
+        .order .container .image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.7); }
+        .order .container form .box {
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(232,184,75,.15);
+            color: var(--cream);
+            padding: 14px 16px;
+            width: 100%;
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+        .order .container form .box::placeholder { color: var(--muted); font-style: italic; text-transform: capitalize; }
+        .order .container form .box:focus { border-color: var(--gold); background: rgba(232,184,75,.04); }
+        .order .container form .address { resize: vertical; min-height: 120px; }
+        .order .container form input[type="submit"] {
+            background: var(--gold); color: var(--dark);
+            border: none; width: 100%;
+            padding: 15px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem; font-weight: 800;
+            letter-spacing: .12em; text-transform: uppercase;
+            border-radius: 4px; cursor: pointer;
+        }
+        .order .container form input[type="submit"]:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+        /* ══ FOOTER ══ */
+        .footer {
+            background: #070503;
+            color: var(--cream2);
+            font-family: 'Syne', sans-serif;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(232,184,75,.15);
+        }
+        .footer::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--gold), var(--accent), transparent);
+        }
+        .footer-deco-letter {
+            position: absolute;
+            bottom: -40px; right: 4%;
+            font-family: 'Syne', sans-serif;
+            font-size: 28rem;
+            font-weight: 900;
+            color: rgba(232,184,75,.03);
+            line-height: 1;
+            pointer-events: none;
+            letter-spacing: -.02em;
+            user-select: none;
+        }
+
+        .footer-grid {
+            padding: 70px 6% 50px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 50px;
+            max-width: 1300px; margin: 0 auto;
+            position: relative;
+        }
+        @media(max-width:1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media(max-width:600px)  { .footer-grid { grid-template-columns: 1fr; padding: 50px 24px 36px; } }
+
+        .footer-col h3 {
+            font-family: 'DM Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(232,184,75,.12);
+        }
+
+        .footer-brand-tagline {
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            line-height: 1.85;
+            color: var(--muted);
+            margin-bottom: 28px;
+            font-style: italic;
+            text-transform: none;
+        }
+        .contact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .contact-list li {
+            display: flex; align-items: flex-start; gap: 12px;
+            font-family: 'Lora', serif;
+            font-size: 1.3rem; color: var(--muted); line-height: 1.6;
+            text-transform: none;
+        }
+        .contact-list li i { color: var(--gold); width: 14px; margin-top: 2px; flex-shrink: 0; font-size: 1.2rem; }
+        .contact-list li a {
+            color: var(--muted);
+            font-family: 'Lora', serif;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            text-transform: none;
+        }
+        .contact-list li a:hover { color: var(--gold); }
+
+        .branch-item { margin-bottom: 12px; border-bottom: 1px solid rgba(232,184,75,.06); padding-bottom: 10px; }
+        .branch-city {
+            font-size: 1.4rem; font-weight: 600;
+            color: var(--cream2);
+            cursor: pointer;
+            display: flex; align-items: center; gap: 10px;
+            text-transform: capitalize;
+        }
+        .branch-city i { color: var(--gold); font-size: 1rem; transition: transform .28s; }
+        .branch-city:hover { color: var(--gold); }
+        .branch-addr {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem; color: var(--muted);
+            margin-top: 6px; padding-left: 20px;
+            line-height: 1.6;
+            max-height: 0; overflow: hidden;
+            transition: max-height .32s ease, opacity .32s;
+            opacity: 0; text-transform: none;
+        }
+        .branch-addr a { color: var(--muted); font-size: 1.2rem; text-transform: none; font-family: 'Lora', serif; }
+        .branch-addr a:hover { color: var(--gold); text-decoration: underline; }
+        .branch-item.open .branch-addr { max-height: 80px; opacity: 1; }
+        .branch-item.open .branch-city i { transform: rotate(90deg); }
+
+        .footer-links { display: flex; flex-direction: column; gap: 10px; }
+        .footer-links a {
+            font-size: 1.4rem; color: var(--muted);
+            text-transform: capitalize;
+            display: flex; align-items: center; gap: 8px;
+            transition: color .25s, padding-left .25s;
+        }
+        .footer-links a::before { content: '→'; color: var(--gold); opacity: 0; font-size: 1.2rem; transition: opacity .22s; }
+        .footer-links a:hover { color: var(--gold); padding-left: 8px; }
+        .footer-links a:hover::before { opacity: 1; }
+
+        .social-links { display: flex; flex-direction: column; gap: 8px; }
+        .social-link {
+            display: flex; align-items: center; gap: 14px;
+            font-size: 1.4rem; color: var(--muted);
+            padding: 9px 12px;
+            border: 1px solid rgba(232,184,75,.08);
+            border-radius: 4px;
+            text-transform: capitalize;
+        }
+        .social-link:hover { color: var(--gold); border-color: rgba(232,184,75,.3); background: rgba(232,184,75,.04); transform: translateX(6px); }
+        .social-icon {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(232,184,75,.1); color: var(--gold);
+            font-size: 1.3rem; flex-shrink: 0;
+        }
+
+        .footer-divider {
+            max-width: 1300px; margin: 0 auto;
+            border: none; border-top: 1px solid rgba(232,184,75,.08);
+        }
+        .footer-bottom {
+            max-width: 1300px; margin: 0 auto;
+            padding: 22px 6%;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        }
+        .footer-bottom p { font-family: 'DM Mono', monospace; font-size: 1.15rem; color: var(--muted); text-transform: none; }
+        .footer-bottom p span { color: var(--gold); }
+        .footer-bottom-links { display: flex; gap: 22px; }
+        .footer-bottom-links a {
+            font-family: 'DM Mono', monospace; font-size: 1.1rem;
+            color: var(--muted); text-transform: capitalize; letter-spacing: .04em;
+        }
+        .footer-bottom-links a:hover { color: var(--gold); }
+        @media(max-width:600px) { .footer-bottom { flex-direction: column; align-items: flex-start; } }
+
+        /* ══ WISHLIST SIDEBAR ══ */
+        .wishlist-sidebar {
+            position: fixed; top: 0; right: -460px; width: 400px; height: 100%;
+            background: var(--dark2);
+            border-left: 1px solid rgba(232,184,75,.15);
+            box-shadow: -10px 0 50px rgba(0,0,0,.5);
+            z-index: 2000; padding: 0;
+            transition: right .4s cubic-bezier(.76,0,.24,1);
+            overflow-y: auto;
+        }
+        .wishlist-sidebar.active { right: 0; }
+        .wishlist-header {
+            padding: 28px 30px 20px;
+            border-bottom: 1px solid rgba(232,184,75,.12);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .wishlist-sidebar h3 {
+            font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800;
+            letter-spacing: .1em; text-transform: uppercase; color: var(--white);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .wishlist-sidebar h3 i { color: var(--gold); }
+        .wishlist-body { padding: 24px 30px; }
+        .wishlist-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(232,184,75,.08);
+        }
+        .wishlist-item span:first-child {
+            font-size: 1.5rem; color: var(--cream);
+            font-family: 'Lora', serif;
+        }
+        .wishlist-item i { cursor: pointer; color: var(--accent2); font-size: 1.5rem; }
+        .wishlist-item i:hover { transform: scale(1.2); }
+        .close-sidebar {
+            font-size: 2rem; cursor: pointer; color: var(--muted);
+            width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(185, 75, 232, 0.15); border-radius: 50%;
+        }
+        .close-sidebar:hover { color: var(--gold); border-color: var(--gold); transform: rotate(90deg); }
+
+        /* ══ TOAST ══ */
+        .toast-notify {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--gold); color: var(--dark);
+            padding: 12px 26px;
+            font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700;
+            letter-spacing: .06em; text-transform: uppercase;
+            border-radius: 4px;
+            z-index: 2100; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+            animation: slideInRight .3s ease;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-signage">
+        <img class="logo" src="SIOGOLOGO.png" alt="Siogo Logo">
+        <h2 class="signage-text">Siogo Food Hub</h2>
+    </div>
+    <i class="fa-solid fa-burger menu-btn" id="menuToggleBtn"></i>
+    <nav class="navbar" id="navbar">
+        <ul>
+            <li><a class="active" href="#home">home</a></li>
+            <li><a href="#about">about</a></li>
+            <li><a href="#menu">menu</a></li>
+            <li><a href="#popular">popular</a></li>
+            <li><a href="#gallery">gallery</a></li>
+            <li><a href="#location">location</a></li>
+            <li><a href="#order">order</a></li>
+        </ul>
+    </nav>
+    <div class="icons">
+        <i class="fa-solid fa-heart" id="wishlistIconBtn" title="My Favorites"></i>
+        <i class="fa-solid fa-magnifying-glass" id="searchBtn" title="Search"></i>
+    </div>
+</header>
+
+<!-- WISHLIST SIDEBAR -->
+<div class="wishlist-sidebar" id="wishlistSidebar">
+    <div class="wishlist-header">
+        <h3><i class="fa-solid fa-heart"></i> my favorite foods</h3>
+        <i class="fa-solid fa-times close-sidebar" id="closeWishlistSidebar"></i>
+    </div>
+    <div class="wishlist-body" id="wishlistItemsList"></div>
+</div>
+
+<!-- HOME -->
+<section class="home" id="home">
+    <div class="content" data-aos="fade-right">
+        <div class="home-eyebrow">Crafted with passion · Est. 2022</div>
+        <h3>We believe good food offer <em>great smile</em></h3>
+        <p>Founded in 2022, Driven by a passion for authentic siomai, we started as a small local shop with a curated menu. Through dedication and strong partnerships with top-tier suppliers, we have evolved into a premier destination for dim sum enthusiasts. While our selection has grown, our mission remains the same: providing reliable quality and sharing the perfect siomai experience with our community.</p>
+        <button class="btn" id="getStartedHomeBtn"><span>get started</span> <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+    <div class="image" data-aos="fade-up">
+        <img src="SIOGOLOGO.png" alt="delicious feast" alt="delicious feast">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="image" data-aos="fade-right"></div>
+    <div class="content" data-aos="fade-left">
+        <span class="tag">About us</span>
+        <h3>A word <span>about us</span></h3>
+        <p><strong>Siogo Food Hub continues to bring joy to the Filipino community through its flavorful siomai and quality meals. <span style="color:var(--gold);">4 years</span></strong>.</p>
+        <p><strong>Mission:</strong> Serving happiness and flavor in every plate we create.</p>
+        <p><strong>Vision:</strong> To be every Filipino’s preferred choice for quality, fresh, and flavorful food.</p>
+        <p><strong>Motto:</strong> Sarap in Every Bite.</p>
+        <p>At Siogo Food Hub, our dedicated team brings together creativity and culinary excellence to deliver the best siomai experience for every customer.</p>
+        <button class="btn" id="learnMoreAboutBtn" style="margin-top:10px;">learn more about The Univeversity of Manila</button>
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+    <span class="tag" style="display:block;text-align:center;">What we serve</span>
+    <h1 class="main-heading">our delicious <span>menu</span></h1>
+    <div class="section-rule"></div>
+    <ul class="list" data-aos="fade-down" id="menuFilterList">
+        <li class="btn filter-btn active-filter" data-filter="all">all</li>
+    </ul>
+    <div class="centered-menu" id="dynamicMenuItems" data-aos="fade-up"></div>
+</section>
+
+<!-- POPULAR -->
+<section class="popular" id="popular">
+    <span class="tag" style="display:block;text-align:center;">Top picks</span>
+    <h1 class="main-heading">most <span>popular</span> food</h1>
+    <div class="section-rule"></div>
+    <div class="container" id="popularProductsGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+    <span class="tag" style="display:block;text-align:center;">Visual feast</span>
+    <h1 class="main-heading">our best siomai <span>Hub</span></h1>
+    <div class="section-rule"></div>
+    <div class="container" id="galleryDynamicGrid"></div>
+</section>
+
+<!-- ══════════════════════════════════════
+     COMPANY LOCATION (before Order)
+══════════════════════════════════════ -->
+<section class="location" id="location">
+    <span class="tag" style="display:block;text-align:center;">Find us</span>
+    <h1 class="main-heading" style="margin-bottom:12px;">our <span>location</span></h1>
+    <div class="section-rule"></div>
+
+    <div class="location-inner" data-aos="fade-up">
+        <div class="location-info">
+            <h2>Visit <span>Us</span></h2>
+            <p class="loc-tagline"Come taste the difference in person — your table is waiting at Siogo Food Hub.</p>
+
+            <div class="loc-detail">
+                <div class="loc-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="loc-detail-text">
+                    <strong>Main Branch</strong>
+                    <span> Jm Basa<br> Calumpang, Marikina, 1800 Metro Manila, Philippines</span>
+                   
+                </div>
+            </div>
+
+            <div class="loc-detail">
+                <div class="loc-detail-icon"><i class="fas fa-clock"></i></div>
+                <div class="loc-detail-text">
+                    <strong>Hours</strong>
+                    <span>Mon –     : 12:00 PM – 10:00 PM<br>Sat – Sun: 12:00 AM – 11:00 PM</span>
+                </div>
+            </div>
+<div class="loc-detail">
+                <div class="loc-detail-icon"><i class="fas fa-phone"></i></div>
+                <div class="loc-detail-text">
+                    <strong>Phone</strong>
+                    <span>+123-456-7890</span>
+                </div>
+            </div>
+
+            <a href="https://www.google.com/maps/place/J.+M.+Basa+St,+Calumpang,+Marikina,+1800+Metro+Manila/@14.6224236,121.0911891,17z/data=!3m1!4b1!4m6!3m5!1s0x3397b83affa68d31:0x5f0d9c3e07ad019a!8m2!3d14.6224184!4d121.093764!16s%2Fg%2F1tk8l3cl?entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D"
+               target="_blank" rel="noopener" class="loc-directions-btn">
+                <i class="fas fa-directions"></i> Get Directions
+            </a>
+        </div>
+
+        <div class="location-map" data-aos="fade-left">
+            <iframe
+                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.5899721705755!2d121.093764!3d14.622418399999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b83affa68d31%3A0x5f0d9c3e07ad019a!2sJ.%20M.%20Basa%20St%2C%20Calumpang%2C%20Marikina%2C%201800%20Metro%20Manila!5e0!3m2!1sen!2sph!4v1775411784920!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                 width="600" height="450"
+                 style="border:0;"
+                 allowfullscreen=""
+                 loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+<!-- ══ END LOCATION ══ -->
+
+<!-- ORDER -->
+<section class="order" id="order">
+    <span class="tag" style="display:block;text-align:center;">Ready to eat</span>
+    <h1 class="main-heading">place your <span>order</span></h1>
+    <div class="section-rule"></div>
+    <div class="container">
+        <form id="orderPlaceForm" data-aos="fade-up">
+            <input type="text" placeholder="your name" class="box" id="orderName" required>
+            <input type="email" placeholder="your email" class="box" id="orderEmail" required>
+            <input type="password" placeholder="your password" class="box" id="orderPassword">
+            <input type="number" placeholder="your number" class="box" id="orderPhone">
+            <textarea class="box address" placeholder="your address" id="orderAddress"></textarea>
+            <input type="submit" value="order now" class="btn">
+        </form>
+        <div class="image">
+            <img src="https://i.pinimg.com/originals/54/e0/fd/54e0fd0d669a2d1de9e1015c5b762833.jpg" data-aos="fade-down" alt="order food">
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-deco-letter">J</div>
+    <div class="footer-grid">
+
+        <div class="footer-col">
+            <h3>contact info</h3>
+            <p class="footer-brand-tagline">Bringing the rich taste of Filipino heritage to tables all over the Philippines.</p>
+            <ul class="contact-list">
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <a href="https://maps.app.goo.gl/9sA3JBszuXqJpGFw9" target="_blank" rel="noopener">
+                       Brgy, Amang Rodriguez, cor J. P. Rizal St, Pasig, 1800 Metro Manila
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <span>SiogoHub@example.com</span>
+                </li>
+                <li>
+                    <i class="fas fa-phone"></i>
+                    <span>+123-456-7890</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>branch locations</h3>
+            <div class="branch-item">
+                <div class="branch-city" onclick="toggleBranch(this)">
+                    <i class="fas fa-chevron-right"></i> Ilocos Sur
+                </div>
+                <div class="branch-addr">
+                    <a href="https://maps.app.goo.gl/Ztb6WJ9bp6pBUujG6" target="_blank" rel="noopener">
+                       Pantay-Quitiquit Caoayan Ilocos Sur
+                    </a>
+                </div>
+            </div>
+            <div class="branch-item">
+                <div class="branch-city" onclick="toggleBranch(this)">
+                    <i class="fas fa-chevron-right"></i> Laguna
+                </div>
+                <div class="branch-addr">
+                    <a href="https://maps.app.goo.gl/Nx1oSR7TFpnxFcin8" target="_blank" rel="noopener">
+                        Laguna St Manila, Metro Manila
+                    </a>
+                </div>
+            </div>
+            <div class="branch-item">
+                <div class="branch-city" onclick="toggleBranch(this)">
+                    <i class="fas fa-chevron-right"></i> Batangas
+                </div>
+                <div class="branch-addr">
+                    <a href="https://maps.google.com/?q=3468+VC5,+Tanauan+City,+Batangas" target="_blank" rel="noopener">
+                        3468+VC5, Tanauan City, Batangas
+                    </a>
+                </div>
+            </div>
+            <div class="branch-item">
+                <div class="branch-city" onclick="toggleBranch(this)">
+                    <i class="fas fa-chevron-right"></i> Nueva Ecija
+                </div>
+                <div class="branch-addr">
+                    <a href="https://maps.google.com/?q=9W7R+R53,+San+Leonardo,+Nueva+Ecija" target="_blank" rel="noopener">
+                        9W7R+R53, 1, San Leonardo, Nueva Ecija
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>quick links</h3>
+            <nav class="footer-links">
+                <a href="#home">home</a>
+                <a href="#about">about</a>
+                <a href="#menu">menu</a>
+                <a href="#popular">popular</a>
+                <a href="#gallery">gallery</a>
+                <a href="#location">location</a>
+                <a href="#order">order</a>
+            </nav>
+        </div>
+
+        <div class="footer-col">
+            <h3>follow us</h3>
+            <div class="social-links">
+                <a href="#" id="fbFollow" class="social-link">
+                    <span class="social-icon"><i class="fab fa-facebook-f"></i></span> facebook
+                </a>
+                <a href="#" id="igFollow" class="social-link">
+                    <span class="social-icon"><i class="fab fa-instagram"></i></span> instagram
+                </a>
+                <a href="#" id="twFollow" class="social-link">
+                    <span class="social-icon"><i class="fab fa-twitter"></i></span> twitter
+                </a>
+                <a href="#" id="ytFollow" class="social-link">
+                    <span class="social-icon"><i class="fab fa-youtube"></i></span> youtube
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 <span>Siogo FoodHub Corporation</span>. All rights reserved.</p>
+        <div class="footer-bottom-links">
+            <a href="#">privacy policy</a>
+            <a href="#">terms of service</a>
+            <a href="#">sitemap</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({ delay: 150, duration: 750, once: true });
+
+    const menuCatalog = [
+        { id: 1, name: "Pork Siomai (9pcs)", category: "Siomai", price: 149.99, img: "PorkSiomai.jpg" },
+        { id: 2, name: "Pork and Shrimp Siomai (6pcs)", category: "Siomai", price: 179.99, img: "porkandshrimp.jpeg" },
+        { id: 3, name: "Pork Asado Siopao(1pc)", category: "Siopao", price: 49.99, img: "porkasadosiopao.jpeg" },
+        { id: 4, name: "Chicken Siomai (6pcs)", category: "Siomai", price: 119.99, img: "chickensiomai.jpeg" },
+        { id: 5, name: "Japanese Siomai (6pcs)", category: "Siomai", price: 139.99, img: "JapaneseSiomai.jpg" },
+        { id: 6, name: "Sharksfin Siomai (3pcs)", category: "Siomai", price: 159.99, img: "Sharksfinsiomai.jpeg" },
+        { id: 7, name: "Beef Siomai (4pcs)", category: "Siomai", price: 149.99, img: "beefsiomai.jpeg" },
+        { id: 8, name: "Chocolate Xiolongbao (4pcs)", category: "Xlb", price: 260.00, img: "chocolatexiolongbao.jpeg" },
+        { id: 9, name: "Pork Gyoza (4pcs)", category: "Siomai", price: 160.00, img: "pork-gyoza.jpg" },
+        { id: 10, name: "Shrimp Dumpling (Hakaw) (4pcs)", category: "Siomai", price: 260.00, img: "hakawsiomai.jpg" },
+    ];
+
+    const popularItems = [
+        { id: 101, name: "Pork Siomai", price: 260.00, img: "porkandshrimp.jpeg", stars: 5 },
+        { id: 102, name: "Shrimp Dumpling (Hakaw)", price: 260.00, img: "hakawsiomai.jpg", stars: 5 },
+        { id: 103, name: "Sharksfin Siomai", price: 159.99, img: "Sharksfinsiomai.jpeg", stars: 4 },
+        { id: 104, name: "Japanese Siomai", price: 139.99, img: "JapaneseSiomai.jpg", stars: 5 }
+    ];
+
+    const galleryList = [
+        "hakawsiomai.jpg",
+        "porkandshrimp.jpeg",
+        "JapaneseSiomai.jpg",
+        "Sharksfinsiomai.jpeg",
+        "PorkSiomai.jpg",
+        "chocolatexiolongbao.jpeg"
+    ];
+
+    let wishlist = [];
+
+    function showMessage(msg, isError = false) {
+        let toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        toast.innerText = msg;
+        toast.style.background = isError ? '#8B2635' : 'var(--gold)';
+        toast.style.color = isError ? '#fff' : 'var(--dark)';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2200);
+    }
+
+    function updateWishlistUI() {
+        const wishContainer = document.getElementById('wishlistItemsList');
+        if (!wishContainer) return;
+        if (wishlist.length === 0) {
+            wishContainer.innerHTML = '<p style="text-align:center;color:var(--muted);font-family:Lora,serif;font-style:italic;font-size:1.5rem;margin-top:20px;">Your wishlist is empty 💔<br>Click the ❤️ on any food to add.</p>';
+        } else {
+            wishContainer.innerHTML = wishlist.map(item => `
+                <div class="wishlist-item">
+                    <span>❤️ ${item.name}</span>
+                    <i class="fa-solid fa-trash-can" data-wishid="${item.id}"></i>
+                </div>`).join('');
+            document.querySelectorAll('[data-wishid]').forEach(el => el.addEventListener('click', () => {
+                const id = parseInt(el.dataset.wishid);
+                wishlist = wishlist.filter(i => i.id !== id);
+                updateWishlistUI(); renderMenu(currentFilter); renderPopular();
+                showMessage('removed from wishlist');
+            }));
+        }
+    }
+
+    function addToWishlist(product) {
+        if (wishlist.some(i => i.id === product.id)) { showMessage(`${product.name} already in wishlist`, true); return; }
+        wishlist.push({ id: product.id, name: product.name, price: product.price });
+        updateWishlistUI(); renderMenu(currentFilter); renderPopular();
+        showMessage(`❤️ ${product.name} added to favorites`);
+        const heartIcon = document.getElementById('wishlistIconBtn');
+        heartIcon.style.transform = 'scale(1.3)';
+        setTimeout(() => heartIcon.style.transform = '', 350);
+    }
+
+    function isInWishlist(id) { return wishlist.some(item => item.id === id); }
+
+    let currentFilter = "all";
+
+    function renderMenu(filter = "all") {
+        currentFilter = filter;
+        let filtered = filter === "all" ? menuCatalog : menuCatalog.filter(m => m.category === filter);
+        const container = document.getElementById('dynamicMenuItems');
+        container.innerHTML = filtered.map(item => `
+            <div class="menu-card" data-aos="zoom-in">
+                <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300'">
+                <h3>${item.name}</h3>
+                <p>₱${item.price.toFixed(2)}</p>
+                <button class="wishlist-btn ${isInWishlist(item.id) ? 'active-wish' : ''}" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}">
+                    <i class="fa-${isInWishlist(item.id) ? 'solid' : 'regular'} fa-heart"></i>
+                    ${isInWishlist(item.id) ? 'favorite' : 'add to wishlist'}
+                </button>
+            </div>`).join('');
+        document.querySelectorAll('.wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.dataset.id), name = btn.dataset.name, price = parseFloat(btn.dataset.price);
+                if (isInWishlist(id)) { wishlist = wishlist.filter(i => i.id !== id); showMessage(`Removed ${name} from wishlist`); }
+                else { addToWishlist({ id, name, price }); }
+                updateWishlistUI(); renderMenu(currentFilter); renderPopular();
+            });
+        });
+    }
+
+    function renderPopular() {
+        const grid = document.getElementById('popularProductsGrid');
+        grid.innerHTML = popularItems.map(p => `
+            <div class="box" data-aos="zoom-in">
+                <img src="${p.img}" onerror="this.src='https://via.placeholder.com/300'">
+                <h3>${p.name}</h3>
+                <div class="stars">${'<i class="fa-solid fa-star"></i>'.repeat(p.stars)}</div>
+                <div class="price">₱${p.price}</div>
+                <button class="wishlist-btn ${isInWishlist(p.id) ? 'active-wish' : ''}" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">
+                    <i class="fa-${isInWishlist(p.id) ? 'solid' : 'regular'} fa-heart"></i>
+                    ${isInWishlist(p.id) ? 'favorite' : 'add to wishlist'}
+                </button>
+            </div>`).join('');
+        document.querySelectorAll('#popularProductsGrid .wishlist-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id), name = btn.dataset.name, price = parseFloat(btn.dataset.price);
+                if (isInWishlist(id)) { wishlist = wishlist.filter(i => i.id !== id); showMessage(`Removed ${name} from wishlist`); }
+                else { addToWishlist({ id, name, price }); }
+                updateWishlistUI(); renderMenu(currentFilter); renderPopular();
+            });
+        });
+    }
+
+    function renderGallery() {
+        document.getElementById('galleryDynamicGrid').innerHTML = galleryList.map((img, idx) =>
+            `<div class="box" data-aos="zoom-in"><img src="${img}"><h3>delicious food ${idx + 1}</h3></div>`
+        ).join('');
+    }
+
+    // Sidebar
+    const wishlistSidebar = document.getElementById('wishlistSidebar');
+    document.getElementById('wishlistIconBtn').addEventListener('click', () => { updateWishlistUI(); wishlistSidebar.classList.add('active'); });
+    document.getElementById('closeWishlistSidebar').addEventListener('click', () => wishlistSidebar.classList.remove('active'));
+    window.addEventListener('click', (e) => {
+        if (!document.getElementById('wishlistIconBtn').contains(e.target) && wishlistSidebar.classList.contains('active') && !wishlistSidebar.contains(e.target))
+            wishlistSidebar.classList.remove('active');
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+        let q = prompt("Search menu:");
+        if (q) showMessage(`🔍 searching for "${q}"...`); else showMessage("explore our tasty food!");
+    });
+    document.getElementById('getStartedHomeBtn').addEventListener('click', () => {
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        showMessage("welcome to our delicious menu!");
+    });
+    document.getElementById('learnMoreAboutBtn').addEventListener('click', () => {
+        showMessage("JoLikod - fresh & authentic flavors");
+        window.location.href = "learn.html";
+    });
+    document.getElementById('orderPlaceForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let name = document.getElementById('orderName').value;
+        if (name) showMessage(`thank you ${name}, order confirmed!`); else showMessage("please enter your name", true);
+        e.target.reset();
+    });
+    ['fbFollow', 'igFollow', 'twFollow', 'ytFollow'].forEach(id => {
+        document.getElementById(id)?.addEventListener('click', (e) => {
+            e.preventDefault();
+            showMessage(`📱 follow us on ${id.replace('Follow', '')}`);
+        });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
+            this.classList.add('active-filter');
+            renderMenu(this.dataset.filter);
+        });
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuToggleBtn'), navbar = document.getElementById('navbar');
+    menuBtn.addEventListener('click', () => {
+        navbar.style.display = (navbar.style.display === 'flex') ? 'none' : 'flex';
+    });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) navbar.style.display = 'flex';
+        else if (navbar.style.display !== 'none') navbar.style.display = 'none';
+    });
+
+    // Active nav on scroll
+    window.addEventListener('scroll', () => {
+        let sections = document.querySelectorAll('section');
+        let navLinks = document.querySelectorAll('.navbar ul li a');
+        sections.forEach(sec => {
+            let top = window.scrollY, offset = sec.offsetTop - 150, height = sec.offsetHeight, id = sec.getAttribute('id');
+            if (top >= offset && top < offset + height)
+                navLinks.forEach(link => { link.classList.remove('active'); if (link.getAttribute('href') === `#${id}`) link.classList.add('active'); });
+        });
+    });
+
+    function toggleBranch(el) {
+        el.closest('.branch-item').classList.toggle('open');
+    }
+
+    // Init
+    renderMenu('all');
+    renderPopular();
+    renderGallery();
+    updateWishlistUI();
+</script>
+</body>
+</html>
